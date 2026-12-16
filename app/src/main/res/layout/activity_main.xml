@@ -75,6 +75,26 @@
             android:text="Đặt lại tin đầu" />
     </LinearLayout>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/buttonIconDefault"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Icon gốc" />
+
+        <Button
+            android:id="@+id/buttonIconCustom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Icon mới" />
+    </LinearLayout>
+
     <Button
         android:id="@+id/buttonSave"
         android:layout_width="match_parent"
