@@ -57,23 +57,22 @@ class NoteReceiver : BroadcastReceiver() {
         val lines = note.split("\n")
         val preview = if (lines.size >= 2) "${lines[0]}\n${lines[1]}" else note
 
+        val messagingStyle = NotificationCompat.MessagingStyle(senderName)
+            .addMessage(preview, System.currentTimeMillis(), senderName)
+
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.ic_custom)
             .setLargeIcon(largeIcon)
-            .setContentTitle(senderName)
-            .setContentText(preview)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(preview))
+            .setStyle(messagingStyle)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()
 
-        // Chống trùng lặp: ID theo ngày trong năm
         val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         nm.notify(dayOfYear, notification)
 
-        // Đặt lịch cho ngày mai
         MainActivity.scheduleDailyAlarm(context)
     }
 }
