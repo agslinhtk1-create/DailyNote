@@ -57,13 +57,12 @@ class NoteReceiver : BroadcastReceiver() {
         val lines = note.split("\n")
         val preview = if (lines.size >= 2) "${lines[0]}\n${lines[1]}" else note
 
-        val messagingStyle = NotificationCompat.MessagingStyle(senderName)
-            .addMessage(preview, System.currentTimeMillis(), senderName)
-
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.ic_custom)
+            .setSmallIcon(R.drawable.noti_icon)
             .setLargeIcon(largeIcon)
-            .setStyle(messagingStyle)
+            .setContentTitle(senderName)
+            .setContentText(preview)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(preview))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(pendingIntent)
