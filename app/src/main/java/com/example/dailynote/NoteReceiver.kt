@@ -9,6 +9,8 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import java.io.File
+import java.util.Calendar
 
 class NoteReceiver : BroadcastReceiver() {
 
@@ -47,9 +49,9 @@ class NoteReceiver : BroadcastReceiver() {
             nm.createNotificationChannel(channel)
         }
 
-        val avatarResId = context.resources.getIdentifier("avatar", "drawable", context.packageName)
-        val largeIcon = if (avatarResId != 0) {
-            BitmapFactory.decodeResource(context.resources, avatarResId)
+        val avatarFile = File(context.filesDir, "avatar.png")
+        val largeIcon = if (avatarFile.exists()) {
+            BitmapFactory.decodeFile(avatarFile.absolutePath)
         } else null
 
         val lines = note.split("\n")
@@ -67,8 +69,11 @@ class NoteReceiver : BroadcastReceiver() {
             .setAutoCancel(true)
             .build()
 
-        nm.notify(1, notification)
+        // Chống trùng lặp: ID theo ngày trong năm
+        val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
+        nm.notify(dayOfYear, notification)
 
+        // Đặt lịch cho ngày mai
         MainActivity.scheduleDailyAlarm(context)
     }
 }
