@@ -2,8 +2,10 @@ package com.example.dailynote
 
 import android.app.AlarmManager
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
@@ -40,6 +42,8 @@ class MainActivity : AppCompatActivity() {
         val buttonPickAvatar = findViewById<Button>(R.id.buttonPickAvatar)
         val buttonTest = findViewById<Button>(R.id.buttonTest)
         val buttonReset = findViewById<Button>(R.id.buttonReset)
+        val buttonIconDefault = findViewById<Button>(R.id.buttonIconDefault)
+        val buttonIconCustom = findViewById<Button>(R.id.buttonIconCustom)
 
         val prefs = getSharedPreferences("dailynote", Context.MODE_PRIVATE)
         editText.setText(prefs.getString("notes", ""))
@@ -92,9 +96,27 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Đã đặt lại về tin đầu", Toast.LENGTH_SHORT).show()
         }
 
+        buttonIconDefault.setOnClickListener { switchIcon(false) }
+        buttonIconCustom.setOnClickListener { switchIcon(true) }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
         }
+    }
+
+    private fun switchIcon(useCustom: Boolean) {
+        val pm = packageManager
+        val default = ComponentName(this, "com.example.dailynote.MainActivity")
+        val custom = ComponentName(this, "com.example.dailynote.MainActivityCustom")
+
+        if (useCustom) {
+            pm.setComponentEnabledSetting(default, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+            pm.setComponentEnabledSetting(custom, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
+        } else {
+            pm.setComponentEnabledSetting(custom, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+            pm.setComponentEnabledSetting(default, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
+        }
+        Toast.makeText(this, "Đã đổi icon, chờ launcher cập nhật", Toast.LENGTH_SHORT).show()
     }
 
     private fun loadAvatarPreview() {
